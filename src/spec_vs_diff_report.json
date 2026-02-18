@@ -1,0 +1,69 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T02:15:46.209Z",
+  "summary": "Most core functionality for loading a local JSON mock test, running a one-question-at-a-time quiz with navigation, timing, submission confirmation, scoring, and theming appears implemented. However, the diff summary is truncated for key UI areas (notably ResultsView and parts of QuizRunner/MockTestLoader), so some acceptance criteria cannot be fully verified from the provided evidence. Additionally, Internet Identity / actor plumbing and an empty backend actor were added despite not being required.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "After submission, a results summary lists all questions and clearly indicates the user’s selected option vs the correct option for each question.",
+      "reason": "The ResultsView file is truncated before any explicit rendering of the user's selected option and the correct option is shown. The snippet only clearly shows score summary and per-question correctness icons; it does not provide enough evidence that both 'selected' and 'correct' answers are displayed for every question.",
+      "evidence": [
+        "frontend/src/components/ResultsView.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider/context and actor creation hook using React Query (auth/actor plumbing).",
+      "reason": "The BuildRequest explicitly states Internet Identity is the only supported auth but is not required for this request; no authentication features were requested as part of the mock-test workflow.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Backend Motoko actor added (empty actor).",
+      "reason": "Backend changes were explicitly noted as not required for this request; an empty actor was added without any requested backend functionality.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer marketing link and heart symbol in the UI.",
+      "reason": "Not requested in requirements; adds extra branding/marketing content beyond the mock-test product UI scope.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/MockTestLoader.tsx",
+    "frontend/src/components/QuestionSupplement.tsx",
+    "frontend/src/components/QuestionView.tsx",
+    "frontend/src/components/QuizRunner.tsx",
+    "frontend/src/components/ResultsView.tsx",
+    "frontend/src/components/SubmitConfirmationDialog.tsx",
+    "frontend/src/components/TestTimer.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCountdownTimer.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useMockTestAttempt.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/types/mockTest.ts",
+    "frontend/src/utils/mockTestParser.ts",
+    "frontend/src/utils/scoring.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

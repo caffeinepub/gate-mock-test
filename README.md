@@ -1,2 +1,3 @@
-# gate-mock-test
-Exported from Caffeine project: GATE Mock Test
+## GATE Mock Test
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

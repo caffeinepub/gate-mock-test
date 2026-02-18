@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a GATE exam mock test website that loads questions from a user-provided JSON file, presents one question at a time, enforces a time limit, and shows a detailed results summary on submission.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-json-import-workflow-that-lets-the-user-load-a-mock-test-definition-from-a-local-json-file-containing-overall-time-limit-and-an-array-of-questions-with-question-text-options-correct-option-and-optional-supplemental-content-code-snippet-program-output-logic-flow",
+      "title": "Create a JSON-import workflow that lets the user load a mock test definition from a local JSON file containing: overall time limit, and an array of questions with question text, options, correct option, and optional supplemental content (code snippet / program output / logic flow).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-quiz-runner-experience-that-displays-exactly-one-question-at-a-time-with-answer-selection-and-navigation-between-questions",
+      "title": "Implement the quiz runner experience that displays exactly one question at a time with answer selection and navigation between questions.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-timed-test-using-the-time-limit-provided-in-the-loaded-json-display-remaining-time-enforce-the-limit-and-auto-submit-when-time-runs-out",
+      "title": "Implement a timed test using the time limit provided in the loaded JSON: display remaining time, enforce the limit, and auto-submit when time runs out.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-submit-flow-and-results-view-that-after-submission-shows-every-question-with-a-the-option-the-user-chose-b-the-correct-option-and-c-the-total-score",
+      "title": "Add a submit flow and results view that, after submission, shows every question with (a) the option the user chose, (b) the correct option, and (c) the total score.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-distinct-visual-theme-across-the-app-layout-typography-color-palette-appropriate-for-an-exam-mock-test-product-using-english-ui-labels-and-accessible-contrast",
+      "title": "Apply a coherent, distinct visual theme across the app (layout, typography, color palette) appropriate for an exam/mock-test product, using English UI labels and accessible contrast.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Load mock test content from a user-provided JSON file (questions, options, correct option, code snippet/program output/logic flow, and time limit)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Quiz runner UI: display one question at a time with navigation between questions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Timed test: enforce/display time limit from JSON",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Submit and results view: show each question with chosen option vs correct option and total score",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "GATE Mock Test",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

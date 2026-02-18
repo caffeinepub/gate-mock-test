@@ -1,0 +1,160 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "GATE Mock Test (JSON-driven, timed, one-question-at-a-time)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Provide a local JSON file import flow with validation and readable rendering for supplemental preformatted blocks.",
+      "acceptanceCriteria": [
+        "The app provides a clear UI to select and load a local .json file (no backend upload required).",
+        "If the JSON is invalid/missing required fields, the UI shows an English error message explaining what’s wrong.",
+        "If a question includes a code snippet/program output/logic flow block, it is rendered in a readable, preformatted style distinct from the main question text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/mockTest.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for the mock test JSON structure (time limit, questions, options, correct option, optional supplemental blocks) and shared view models."
+        },
+        {
+          "path": "frontend/src/utils/mockTestParser.ts",
+          "operation": "create",
+          "description": "Implement JSON parsing + validation utilities that return either a validated mock test object or an English, user-friendly error describing missing/invalid fields."
+        },
+        {
+          "path": "frontend/src/components/MockTestLoader.tsx",
+          "operation": "create",
+          "description": "Create the JSON import UI for selecting and loading a local .json file via file input, showing validation errors, and emitting the validated mock test to the app state. Use shadcn-ui components (e.g., Card, Button, Input, Alert) to provide consistent styling and accessible error presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/QuestionSupplement.tsx",
+          "operation": "create",
+          "description": "Create a reusable renderer for optional supplemental content (code snippet/program output/logic flow) using preformatted styling distinct from question text. Use shadcn-ui components (e.g., Card) where appropriate for clear separation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a one-question-at-a-time quiz runner with persistent answer selection, progress indicator, and previous/next navigation.",
+      "acceptanceCriteria": [
+        "Only one question is visible at a time.",
+        "The user can select an option for the current question and the selection persists when navigating away and back.",
+        "Navigation controls allow moving to next/previous question (with sensible disabled states at the ends).",
+        "The UI shows progress (e.g., “Question 3 of 20”)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMockTestAttempt.ts",
+          "operation": "create",
+          "description": "Add a state management hook for the running attempt (current question index, selected options map, derived progress) with APIs for selecting answers and navigating next/previous."
+        },
+        {
+          "path": "frontend/src/components/QuestionView.tsx",
+          "operation": "create",
+          "description": "Create the single-question view that renders question text, options as selectable controls, and optional supplemental content by composing QuestionSupplement. Use shadcn-ui components (e.g., RadioGroup, Button, Card) to ensure accessible selection UI and consistent layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/QuizRunner.tsx",
+          "operation": "create",
+          "description": "Build the quiz runner screen that displays exactly one QuestionView at a time, shows progress text (e.g., Question X of Y), and provides previous/next navigation with disabled states at bounds. Use shadcn-ui components to keep controls consistent and accessible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell that wires the loader and quiz runner together (no orphan views), holding top-level state for the loaded test and attempt lifecycle."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a JSON-sourced countdown timer that is visible during the test, enforces the time limit, supports manual submit, and auto-submits at zero.",
+      "acceptanceCriteria": [
+        "The remaining time is visible during the test in a clear format (e.g., mm:ss).",
+        "The timer duration is sourced from the loaded JSON (not hard-coded).",
+        "When the timer reaches zero, the test is automatically submitted and the results screen is shown.",
+        "The user can manually submit before time expires."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCountdownTimer.ts",
+          "operation": "create",
+          "description": "Implement a countdown timer hook that accepts an initial duration from the loaded JSON, exposes remaining time (seconds and formatted mm:ss), and triggers a callback when time hits zero."
+        },
+        {
+          "path": "frontend/src/components/TestTimer.tsx",
+          "operation": "create",
+          "description": "Create a timer display component used in the quiz runner to show remaining time clearly (mm:ss) with accessible labeling. Use shadcn-ui components (e.g., Badge/Card) if helpful for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/QuizRunner.tsx",
+          "operation": "modify",
+          "description": "Wire the countdown timer into the runner using the loaded JSON time limit; ensure auto-submit triggers when the timer reaches zero and that a manual Submit action is available before expiry."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a submit confirmation flow and results view showing selected vs correct answers for all questions and total score, with a locked post-submit state until reset/new load.",
+      "acceptanceCriteria": [
+        "A Submit button is available during the test (with a confirmation step if any questions are unanswered).",
+        "After submission, a results summary lists all questions and clearly indicates the user’s selected option vs the correct option for each question.",
+        "The results summary displays the total score (e.g., correct count out of total).",
+        "After submission, answers cannot be changed unless the user starts a new attempt (e.g., by reloading a JSON or pressing a reset button)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/scoring.ts",
+          "operation": "create",
+          "description": "Add scoring utilities to compute total score (correct count out of total) and per-question correctness using the loaded mock test and the user's selections."
+        },
+        {
+          "path": "frontend/src/components/SubmitConfirmationDialog.tsx",
+          "operation": "create",
+          "description": "Implement a confirmation dialog shown on submit (especially when unanswered questions exist). Use shadcn-ui components (e.g., AlertDialog) for accessible confirmation UX. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ResultsView.tsx",
+          "operation": "create",
+          "description": "Create the results screen listing all questions with the user's chosen option and the correct option, plus a total score summary. Use shadcn-ui components (e.g., Card, Badge) to clearly distinguish selected vs correct states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useMockTestAttempt.ts",
+          "operation": "modify",
+          "description": "Extend attempt state to support a submitted/locked mode, storing submission time/flag and preventing further answer changes after submission until reset."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the submit flow and results view into the app-level navigation/state, ensuring auto-submit and manual submit both transition to ResultsView and that reset/new JSON load starts a new attempt."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a coherent, accessible exam-style theme with consistent English UI labels and clear interaction states across loader, runner, and results.",
+      "acceptanceCriteria": [
+        "All user-facing UI text is in English (buttons, errors, headings).",
+        "Visual styling is consistent across upload, quiz runner, and results screens.",
+        "Interactive elements (options, navigation, submit) have clear hover/focus states and readable contrast."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling foundations for the app theme (typography, spacing defaults, accessible focus styles) using existing Tailwind/shadcn token conventions to keep styling consistent."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a shared layout wrapper (header/title area, content container, consistent spacing) used by loader, runner, and results. Use shadcn-ui components (e.g., Card/Separator) as appropriate for a cohesive theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all major screens (load, run, results) with AppShell and ensure all visible labels/errors are English and consistently styled with clear hover/focus states."
+        }
+      ]
+    }
+  ]
+}

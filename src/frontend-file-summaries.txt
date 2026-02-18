@@ -1,0 +1,18 @@
+{
+  "frontend/src/types/mockTest.ts": "TypeScript type definitions for the mock test structure including questions, options, supplements, test attempts, and results.",
+  "frontend/src/utils/mockTestParser.ts": "JSON parsing and validation utilities that validate the mock test structure and return user-friendly error messages.",
+  "frontend/src/utils/scoring.ts": "Scoring utilities that calculate test results including correct answers, total score, and percentage.",
+  "frontend/src/hooks/useMockTestAttempt.ts": "Custom hook managing test attempt state including current question, answers, navigation, and submission.",
+  "frontend/src/hooks/useCountdownTimer.ts": "Custom hook implementing a countdown timer with formatted display and auto-submit callback.",
+  "frontend/src/components/AppShell.tsx": "Main layout wrapper providing consistent header with branding, content area, and footer with attribution.",
+  "frontend/src/components/MockTestLoader.tsx": "File upload component with drag-and-drop support, JSON validation, and error display.",
+  "frontend/src/components/QuestionSupplement.tsx": "Reusable component rendering code snippets, program output, or logic flow with distinct styling.",
+  "frontend/src/components/QuestionView.tsx": "Single question display with radio button options and supplement rendering.",
+  "frontend/src/components/TestTimer.tsx": "Timer display component showing remaining time with visual warnings for low time.",
+  "frontend/src/components/SubmitConfirmationDialog.tsx": "Confirmation dialog for test submission showing unanswered question count.",
+  "frontend/src/components/QuizRunner.tsx": "Main quiz interface displaying one question at a time with navigation, timer, and submit controls.",
+  "frontend/src/components/ResultsView.tsx": "Comprehensive results screen showing score summary and detailed question-by-question review.",
+  "frontend/src/App.tsx": "Root application component managing state transitions between loading, running, and results views.",
+  "frontend/src/index.css": "Global styles with OKLCH color system customized for an exam-focused theme with purple accent colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom fonts (Inter, JetBrains Mono) and extended design tokens."
+}

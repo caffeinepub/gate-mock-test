@@ -1,0 +1,114 @@
+{
+  "kind": "build_request",
+  "title": "GATE Mock Test Site (JSON-driven, timed, one-question-at-a-time)",
+  "projectName": "GATE Mock Test",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a JSON-import workflow that lets the user load a mock test definition from a local JSON file containing: overall time limit, and an array of questions with question text, options, correct option, and optional supplemental content (code snippet / program output / logic flow).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create a mock test site for me for my gate exam i will give a json file which will contain questions options correct options and code snippet or program output or logic flow"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app provides a clear UI to select and load a local .json file (no backend upload required).",
+        "If the JSON is invalid/missing required fields, the UI shows an English error message explaining what’s wrong.",
+        "If a question includes a code snippet/program output/logic flow block, it is rendered in a readable, preformatted style distinct from the main question text."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the quiz runner experience that displays exactly one question at a time with answer selection and navigation between questions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "question one question will be shown at a time"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only one question is visible at a time.",
+        "The user can select an option for the current question and the selection persists when navigating away and back.",
+        "Navigation controls allow moving to next/previous question (with sensible disabled states at the ends).",
+        "The UI shows progress (e.g., “Question 3 of 20”)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a timed test using the time limit provided in the loaded JSON: display remaining time, enforce the limit, and auto-submit when time runs out.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "then the time limit will also be given with json"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The remaining time is visible during the test in a clear format (e.g., mm:ss).",
+        "The timer duration is sourced from the loaded JSON (not hard-coded).",
+        "When the timer reaches zero, the test is automatically submitted and the results screen is shown.",
+        "The user can manually submit before time expires."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a submit flow and results view that, after submission, shows every question with (a) the option the user chose, (b) the correct option, and (c) the total score.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "at last submit button then it will show all question the option i choose and the correct option and total i scored"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Submit button is available during the test (with a confirmation step if any questions are unanswered).",
+        "After submission, a results summary lists all questions and clearly indicates the user’s selected option vs the correct option for each question.",
+        "The results summary displays the total score (e.g., correct count out of total).",
+        "After submission, answers cannot be changed unless the user starts a new attempt (e.g., by reloading a JSON or pressing a reset button)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a coherent, distinct visual theme across the app (layout, typography, color palette) appropriate for an exam/mock-test product, using English UI labels and accessible contrast.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All user-facing UI text is in English (buttons, errors, headings).",
+        "Visual styling is consistent across upload, quiz runner, and results screens.",
+        "Interactive elements (options, navigation, submit) have clear hover/focus states and readable contrast."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must not modify any files under frontend/src/components/ui or other immutable paths defined by the platform.",
+    "Do not require any third-party authentication providers; Internet Identity is the only supported auth (and is not required for this request).",
+    "No external databases or third-party backends; keep the app functional without any external services.",
+    "Backend must remain a single Motoko actor if any backend code is added (backend changes are not required for this request)."
+  ],
+  "nonGoals": [
+    "User accounts, login, or saving attempts across sessions/devices.",
+    "Question randomization, negative marking, section-wise scoring, or GATE-specific scoring formulas (unless provided in JSON later).",
+    "Importing questions from remote URLs or Google Drive; only local JSON file selection is required.",
+    "Real-time multiplayer or proctoring features."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

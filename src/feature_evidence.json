@@ -1,0 +1,109 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-json-import-workflow-that-lets-the-user-load-a-mock-test-definition-from-a-local-json-file-containing-overall-time-limit-and-an-array-of-questions-with-question-text-options-correct-option-and-optional-supplemental-content-code-snippet-program-output-logic-flow",
+      "featureTitle": "Create a JSON-import workflow that lets the user load a mock test definition from a local JSON file containing: overall time limit, and an array of questions with question text, options, correct option, and optional supplemental content (code snippet / program output / logic flow).",
+      "files": [
+        "frontend/src/components/MockTestLoader.tsx",
+        "frontend/src/components/QuestionSupplement.tsx",
+        "frontend/src/types/mockTest.ts",
+        "frontend/src/utils/mockTestParser.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-quiz-runner-experience-that-displays-exactly-one-question-at-a-time-with-answer-selection-and-navigation-between-questions",
+      "featureTitle": "Implement the quiz runner experience that displays exactly one question at a time with answer selection and navigation between questions.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/QuestionView.tsx",
+        "frontend/src/components/QuizRunner.tsx",
+        "frontend/src/hooks/useMockTestAttempt.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-timed-test-using-the-time-limit-provided-in-the-loaded-json-display-remaining-time-enforce-the-limit-and-auto-submit-when-time-runs-out",
+      "featureTitle": "Implement a timed test using the time limit provided in the loaded JSON: display remaining time, enforce the limit, and auto-submit when time runs out.",
+      "files": [
+        "frontend/src/components/QuizRunner.tsx",
+        "frontend/src/components/TestTimer.tsx",
+        "frontend/src/hooks/useCountdownTimer.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-submit-flow-and-results-view-that-after-submission-shows-every-question-with-a-the-option-the-user-chose-b-the-correct-option-and-c-the-total-score",
+      "featureTitle": "Add a submit flow and results view that, after submission, shows every question with (a) the option the user chose, (b) the correct option, and (c) the total score.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ResultsView.tsx",
+        "frontend/src/components/SubmitConfirmationDialog.tsx",
+        "frontend/src/hooks/useMockTestAttempt.ts",
+        "frontend/src/utils/scoring.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-distinct-visual-theme-across-the-app-layout-typography-color-palette-appropriate-for-an-exam-mock-test-product-using-english-ui-labels-and-accessible-contrast",
+      "featureTitle": "Apply a coherent, distinct visual theme across the app (layout, typography, color palette) appropriate for an exam/mock-test product, using English UI labels and accessible contrast.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
